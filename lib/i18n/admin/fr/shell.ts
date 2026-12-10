@@ -1,0 +1,42 @@
+import type en from "../en/shell";
+
+const shell: typeof en = {
+  opening: "Ouverture de New Look Spa…",
+  signInTitle: "New Look Spa",
+  signInBody: "Connectez-vous avec votre compte équipe.",
+  customerTitle: "Cet espace est réservé à l'équipe du studio",
+  customerBody: "Vous êtes connecté(e) avec un compte client. Vos rendez-vous sont sur le site principal.",
+  goToBookings: "Voir mes rendez-vous",
+  noPermissionsYet: "Votre compte n'a pas encore d'autorisations. Demandez à l'administratrice du studio.",
+  noAccessTitle: "Vous n'avez pas accès à cet espace",
+  noAccessBody: "Demandez à l'administratrice du studio d'ajouter cette autorisation à votre compte équipe.",
+  roleAdmin: "Administratrice du studio",
+  roleStaff: "Équipe",
+  viewSite: "Voir le site",
+  viewSiteHint: "Ouvre le site web. Vous restez connecté(e), et le bouton Tableau de bord vous ramène ici.",
+  signOut: "Se déconnecter",
+  menu: "Menu",
+  closeMenu: "Fermer le menu",
+  sectionsLabel: "Rubriques de la console",
+  dashboard: "Tableau de bord",
+  groups: { Studio: "Studio", Sell: "Vente", Academy: "Académie", Setup: "Configuration" },
+  sections: {
+    overview: { label: "Vue d'ensemble", description: "Encaissements, réservations, boutique et académie en un coup d'œil" },
+    payments: { label: "Paiements", description: "Tous les paiements reçus, en ligne et à la caisse, avec qui a payé et pour quoi" },
+    clients: { label: "Clients", description: "Retrouvez un client, ses rendez-vous, commandes, formations et paiements, et gardez des notes internes" },
+    book: { label: "Réserver pour un client", description: "Réservez pour les clients sur place ou au téléphone, puis envoyez un lien de paiement ou encaissez à la caisse" },
+    today: { label: "Aujourd'hui", description: "Rendez-vous, accueil et déroulé de la journée" },
+    compliance: { label: "Consentement et pièces d'identité", description: "Vérifiez les pièces d'identité et les formulaires de consentement" },
+    orders: { label: "Commandes", description: "Préparez, expédiez et remettez les commandes boutique" },
+    products: { label: "Produits et stock", description: "Catalogue boutique, prix et stocks" },
+    catalog: { label: "Prestations", description: "Soins, forfaits et suppléments" },
+    academy: { label: "Formations", description: "Formations, sessions, élèves et certification" },
+    certificates: { label: "Modèles de certificats", description: "Créez et prévisualisez les certificats des élèves" },
+    staff: { label: "Équipe", description: "Comptes équipe, compétences, autorisations et horaires" },
+    brand: { label: "Marque et photos", description: "Logo, couleurs, textes de l'accueil et photos" },
+    settings: { label: "Réglages du studio", description: "Horaires d'ouverture, fermetures, règles de réservation et d'acompte, cabines et plannings" },
+    assistant: { label: "Assistant IA", description: "Demandez des remises, des textes et des réglages, puis validez chaque proposition" },
+  },
+};
+
+export default shell;

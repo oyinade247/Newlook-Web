@@ -1,0 +1,42 @@
+import type { AdminSection, AdminSectionKey } from "@/lib/permissions";
+
+const shell = {
+  opening: "Opening New Look Spa…",
+  signInTitle: "New Look Spa",
+  signInBody: "Sign in with your staff account.",
+  customerTitle: "This area is for the studio team",
+  customerBody: "You're signed in as a customer. Your bookings are on the main site.",
+  goToBookings: "Go to my bookings",
+  noPermissionsYet: "Your account has no admin permissions yet. Ask the studio admin.",
+  noAccessTitle: "You don't have access to this area",
+  noAccessBody: "Ask the studio admin to add the permission to your team account.",
+  roleAdmin: "Studio admin",
+  roleStaff: "Staff",
+  viewSite: "View site",
+  viewSiteHint: "Opens the website. You stay signed in, and the Dashboard button brings you back.",
+  signOut: "Sign out",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  sectionsLabel: "Admin sections",
+  dashboard: "Dashboard",
+  groups: { Studio: "Studio", Sell: "Sell", Academy: "Academy", Setup: "Setup" } as Record<AdminSection["group"], string>,
+  sections: {
+    overview: { label: "Overview", description: "Money received, bookings, shop and academy at a glance" },
+    payments: { label: "Payments", description: "Every payment received, online and at the desk, with who paid and what for" },
+    clients: { label: "Clients", description: "Find a client, see their visits, orders, classes and payments, and keep private team notes" },
+    book: { label: "Book for a customer", description: "Book walk-in and phone customers, then send a payment link or take payment at the desk" },
+    today: { label: "Today", description: "Appointments, check-in and the day's flow" },
+    compliance: { label: "Consent and ID", description: "Verify photo IDs and review consent forms" },
+    orders: { label: "Orders", description: "Prepare, ship and hand over shop orders" },
+    products: { label: "Products and stock", description: "Shop catalogue, prices and stock pools" },
+    catalog: { label: "Treatments", description: "Services, packages and add-ons" },
+    academy: { label: "Classes", description: "Programmes, cohorts, students and certifying" },
+    certificates: { label: "Certificate designs", description: "Design and preview student certificates" },
+    staff: { label: "Team", description: "Staff accounts, skills, permissions and hours" },
+    brand: { label: "Brand and photos", description: "Logo, colours, homepage text and photography" },
+    settings: { label: "Studio settings", description: "Opening hours, closures, booking and deposit rules, rooms and team schedules" },
+    assistant: { label: "AI assistant", description: "Ask for discounts, wording and setup changes, then approve each one" },
+  } as Record<AdminSectionKey, { label: string; description: string }>,
+};
+
+export default shell;

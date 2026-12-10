@@ -1,0 +1,71 @@
+const shop = {
+  metaTitle: "Shop",
+  page: {
+    eyebrow: "The New Look shop",
+    title: "Take the ritual home",
+    lede: "Aftercare and professional products, chosen by our artists. Order online and collect at the studio.",
+  },
+  line: {
+    NEWLOOK_SIGNATURE: "New Look signature",
+    WHITE_LABEL_PRO: "Pro range",
+    ACADEMY_SUPPLY: "Academy supply",
+  } as Record<string, string>,
+  search: {
+    label: "Search the shop",
+    placeholder: "Search oils, lash care, aftercare…",
+    clear: "Clear",
+    try: "Try",
+    searching: "Searching…",
+    matches: (p: { n: number; q: string }) => `${p.n} ${p.n === 1 ? "product matches" : "products match"} “${p.q}”`,
+    count: (p: { n: number }) => `${p.n} ${p.n === 1 ? "product" : "products"}`,
+    failedTitle: "We couldn’t reach the shop just now.",
+    failedBody: "Check your connection and try again. Everything is also on the shelf at the studio in Cocody.",
+    noneTitle: (p: { q: string }) => `Nothing matches “${p.q}” yet.`,
+    noneBody:
+      "Try a shorter word or one of the suggestions above, or browse the whole range. Our artists can also set a product aside for your next visit.",
+    showAll: "Show all products",
+    empty: "New products are on their way. Ask at the studio for anything you need today.",
+  },
+  stock: {
+    soldOut: "Sold out",
+    onlyLeft: (p: { n: number }) => `Only ${p.n} left`,
+    inStock: "In stock",
+  },
+  card: {
+    photoSoon: "Photo coming soon",
+    photos: (p: { n: number }) => `${p.n} photos`,
+    sizeFor: (p: { name: string }) => `Size for ${p.name}`,
+    addToBag: (p: { name: string }) => `Add ${p.name} to your bag`,
+  },
+  product: {
+    breadcrumb: "Breadcrumb",
+    shop: "Shop",
+    collect: "Order online and collect at the studio in Cocody, or at your next appointment.",
+    chosen: "Chosen and used by our artists in the studio every day.",
+    more: "More from the shop",
+  },
+  gallery: {
+    photosSoon: "Photos coming soon",
+    choose: "Choose a photo",
+    show: (p: { i: number; n: number }) => `Show photo ${p.i} of ${p.n}`,
+    photosOf: (p: { name: string }) => `Photos of ${p.name}`,
+    photoAlt: (p: { name: string; i: number }) => `${p.name}, photo ${p.i}`,
+    counter: (p: { i: number; n: number }) => `${p.i} of ${p.n}`,
+  },
+  buy: {
+    each: (p: { price: string }) => `${p.price} each`,
+    size: "Size",
+    quantity: "Quantity",
+    fewer: "One fewer",
+    more: "One more",
+    added: "Added to your bag",
+    soldOut: "Sold out",
+    allInBag: "All in your bag",
+    add: "Add to bag",
+    viewBag: "View your bag",
+    backSoon: "Ask at the studio and we will tell you when it is back.",
+    inBag: (p: { n: number }) => `You have ${p.n} in your bag.`,
+  },
+};
+
+export default shop;
