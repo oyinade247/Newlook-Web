@@ -56,7 +56,7 @@ export function TopNav() {
   const { t } = useT();
   return (
     <header className="sticky top-0 z-40 border-b border-glass bg-obsidian/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-12">
         <Link href="/" aria-label={t.nav.home} className="-my-2 inline-flex min-h-11 shrink-0 items-center py-2 whitespace-nowrap">
           <Wordmark compact />
         </Link>

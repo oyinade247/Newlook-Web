@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const apiOrigin = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1").origin;
+    const origin = new URL(process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1").origin;
+    return origin && origin !== "null" ? origin : "http://localhost:8000";
   } catch {
     return "http://localhost:8000";
   }
