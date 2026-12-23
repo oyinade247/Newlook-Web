@@ -11,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { MaskedHeading, Reveal } from "@/components/home/Reveal";
 import { stagger } from "@/components/home/stagger";
@@ -197,14 +197,41 @@ function Pills({
 
 function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode }) {
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(false);
+  const reduce = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const { t } = useT();
   const R = t.home.reel;
   const cats = useReelCategories();
   const n = items.length;
 
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView || reduce || n < 2) return;
+    const id = window.setInterval(() => {
+      setActive((a) => (a + 1) % n);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [playing, inView, reduce, n]);
+
   const goTo = (i: number) => {
-    setActive(Math.min(n - 1, Math.max(0, i)));
+    setPlaying(false);
+    setActive(((i % n) + n) % n);
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -225,7 +252,7 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
   const meta = cats.meta(cats.of(item.slot_key));
 
   return (
-    <div className="space-y-4">
+    <div ref={rootRef} className="space-y-4">
       {pills ? <div>{pills}</div> : null}
 
       <div
@@ -279,24 +306,34 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
             <span className="text-ash">{R.of({ n: String(n).padStart(2, "0") })}</span>
           </span>
           {n > 1 ? (
-            <span className="flex items-center gap-1.5">
-              {items.map((it, i) => (
-                <button
-                  key={it.slot_key}
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
-                  aria-current={i === active ? "true" : undefined}
-                  className="relative grid h-11 w-6 place-items-center"
-                >
-                  <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
-                </button>
-              ))}
-            </span>
+            <>
+              <span className="flex items-center gap-1.5">
+                {items.map((it, i) => (
+                  <button
+                    key={it.slot_key}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
+                    aria-current={i === active ? "true" : undefined}
+                    className="relative grid h-11 w-6 place-items-center"
+                  >
+                    <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
+                  </button>
+                ))}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-glass text-ash hover:text-pearl"
+              >
+                {playing ? "❚❚" : "▶"}
+              </button>
+            </>
           ) : null}
         </div>
 
-        <div className="relative mt-3 min-h-[8.5rem]" aria-live="polite">
+        <div className="relative mt-3 h-[10.5rem]" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={item.slot_key}
