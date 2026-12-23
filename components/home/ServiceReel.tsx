@@ -139,7 +139,7 @@ export function ServiceReel({ items: allItems, lines }: { items: ReelItem[]; lin
           <PetalDeck key={filter} items={shown} pills={pills} />
         </div>
       ) : deck ? (
-        <MobileSwipeReel key={filter} items={shown} pills={pills} />
+        <MobilePetalDeck key={filter} items={shown} pills={pills} />
       ) : (
         <>
           {pills ? <div className="mb-6">{pills}</div> : null}
@@ -193,80 +193,139 @@ function Pills({
   );
 }
 
-/* ------------------------------------------------------------------------------------------------ mobile swipe */
+/* ------------------------------------------------------------------------------------------------ mobile deck */
 
-function MobileSwipeReel({ items, pills }: { items: ReelItem[]; pills: ReactNode }) {
-  const scroller = useRef<HTMLDivElement>(null);
+function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode }) {
+  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { t } = useT();
   const R = t.home.reel;
   const cats = useReelCategories();
   const n = items.length;
 
-  const onScroll = () => {
-    const el = scroller.current;
-    if (!el || !el.clientWidth) return;
-    const i = Math.min(n - 1, Math.max(0, Math.round(el.scrollLeft / el.clientWidth)));
-    setActive((a) => (a === i ? a : i));
-  };
+  useLayoutEffect(() => {
+    const root = track.current;
+    if (!root || n < 2) return;
+    const markers = Array.from(root.querySelectorAll<HTMLElement>("[data-reel-step]"));
+    if (!markers.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.reelStep ?? 0);
+            setActive((a) => (a === idx ? a : idx));
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 },
+    );
+    markers.forEach((m) => io.observe(m));
+    return () => io.disconnect();
+  }, [n]);
 
   const goTo = (i: number) => {
-    const el = scroller.current;
-    if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    const root = track.current;
+    if (!root) return;
+    const marker = root.querySelector<HTMLElement>(`[data-reel-step="${i}"]`);
+    marker?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const item = items[active] ?? items[0]!;
   const meta = cats.meta(cats.of(item.slot_key));
 
   return (
-    <div className="space-y-4">
-      {pills ? <div>{pills}</div> : null}
-
-      <div
-        ref={scroller}
-        onScroll={onScroll}
-        className="scrollbar-none -mx-4 flex snap-x snap-mandatory overflow-x-auto px-4"
-      >
-        {items.map((it) => (
-          <div key={it.slot_key} className="w-full shrink-0 snap-center px-1">
-            <div className="relative mx-auto max-w-[22rem] overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep" style={{ aspectRatio: "4 / 5" }}>
-              <ReelMedia item={it} sizes="(max-width: 767px) 88vw, 352px" active={it.slot_key === item.slot_key} />
-            </div>
-          </div>
+    <div ref={track} className="reel-track relative -mx-5 px-5" style={{ "--reel-steps": Math.max(0, n - 1), "--reel-step": `${STEP_SVH}svh` } as CSSProperties}>
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {items.map((it, i) => (
+          <div key={it.slot_key} data-reel-step={i} style={{ height: `${STEP_SVH}svh` }} />
         ))}
       </div>
 
-      <div className="flex items-center gap-3 text-micro text-ash">
-        <span className="tabular-nums text-pearl">
-          {String(active + 1).padStart(2, "0")}
-          <span className="text-ash">{R.of({ n: String(n).padStart(2, "0") })}</span>
-        </span>
-        {n > 1 ? (
-          <span className="flex items-center gap-1.5">
-            {items.map((it, i) => (
-              <button
-                key={it.slot_key}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
-                aria-current={i === active ? "true" : undefined}
-                className="relative grid h-11 w-6 place-items-center"
-              >
-                <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
-              </button>
-            ))}
-          </span>
-        ) : null}
-      </div>
+      <div className="reel-stage sticky top-16">
+        {pills ? <div className="reel-area-pills min-w-0">{pills}</div> : null}
 
-      <div className="min-h-[8.5rem]" aria-live="polite">
-        {meta ? <p className="text-small text-rose">{meta.label}</p> : null}
-        {item.title ? <h3 className="mt-1 line-clamp-2 text-[1.75rem] leading-tight">{item.title}</h3> : null}
-        {item.caption ? <p className="mt-2 line-clamp-2 max-w-[40ch] text-small text-ash">{item.caption}</p> : null}
-        <ButtonLink href="/services" className="mt-4">
-          {meta?.book ?? R.bookNow}
-        </ButtonLink>
+        <div className="reel-area-stage relative min-h-0">
+          <div aria-hidden className="pointer-events-none absolute inset-[8%_4%] rounded-full bg-[radial-gradient(closest-side,rgb(255_30_138/0.22),transparent)] blur-2xl" />
+          <div className="relative mx-auto h-full w-full max-h-[40rem] max-w-[88%]" style={{ aspectRatio: "4 / 5" }}>
+            {items.map((it, i) => {
+              const rest = REST_ANGLE[i % REST_ANGLE.length] ?? 0;
+              const side = i % 2 ? 1 : -1;
+              const depth = active - i;
+              const isFuture = i > active;
+              const isCurrent = i === active;
+              const tx = isFuture ? side * 14 : -depth * side * 10;
+              const ty = isFuture ? 48 : -depth * 6;
+              const rot = isFuture ? side * 8 : rest - depth * side * 3;
+              const scale = isFuture ? 0.94 : Math.max(0.84, 1 - depth * 0.045);
+              const opacity = isFuture ? 0 : isCurrent ? 1 : Math.max(0.28, 1 - depth * 0.28);
+
+              return (
+                <div
+                  key={it.slot_key}
+                  style={{
+                    zIndex: i + 1,
+                    transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${scale})`,
+                    opacity,
+                  }}
+                  className="absolute inset-0 overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep shadow-[0_28px_60px_-24px_rgb(0_0_0/0.85)] transition-[transform,opacity] duration-500 ease-out will-change-[transform,opacity]"
+                >
+                  <ReelMedia item={it} sizes="88vw" active={isCurrent} />
+                  <div
+                    aria-hidden
+                    className={clsx(
+                      "pointer-events-none absolute inset-0 bg-obsidian transition-opacity duration-500",
+                      isCurrent ? "opacity-0" : "opacity-55",
+                    )}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="reel-area-text min-w-0">
+          <div className="flex items-center gap-3 text-micro text-ash">
+            <span className="tabular-nums text-pearl">
+              {String(active + 1).padStart(2, "0")}
+              <span className="text-ash">{R.of({ n: String(n).padStart(2, "0") })}</span>
+            </span>
+            {n > 1 ? (
+              <span className="flex items-center gap-1.5">
+                {items.map((it, i) => (
+                  <button
+                    key={it.slot_key}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
+                    aria-current={i === active ? "true" : undefined}
+                    className="relative grid h-11 w-6 place-items-center"
+                  >
+                    <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
+                  </button>
+                ))}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="relative mt-3 min-h-[8.5rem]" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={item.slot_key}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                transition={{ duration: 0.28 }}
+              >
+                {meta ? <p className="text-small text-rose">{meta.label}</p> : null}
+                {item.title ? <h3 className="mt-1 line-clamp-2 text-[1.75rem] leading-tight">{item.title}</h3> : null}
+                {item.caption ? <p className="mt-2 line-clamp-2 max-w-[40ch] text-small text-ash">{item.caption}</p> : null}
+                <ButtonLink href="/services" className="mt-4">
+                  {meta?.book ?? R.bookNow}
+                </ButtonLink>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </div>
   );
