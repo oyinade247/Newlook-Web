@@ -91,10 +91,16 @@ export function ServiceReel({ items: allItems, lines }: { items: ReelItem[]; lin
   }), [allItems, cats]);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [deck, setDeck] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const deckWrap = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     setDeck(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const mq = window.matchMedia("(min-width: 768px)");
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const tabs = useMemo(() => {
@@ -128,10 +134,12 @@ export function ServiceReel({ items: allItems, lines }: { items: ReelItem[]; lin
         </p>
       </Reveal>
 
-      {deck ? (
+      {deck && isDesktop ? (
         <div ref={deckWrap}>
           <PetalDeck key={filter} items={shown} pills={pills} />
         </div>
+      ) : deck ? (
+        <MobileSwipeReel key={filter} items={shown} pills={pills} />
       ) : (
         <>
           {pills ? <div className="mb-6">{pills}</div> : null}
@@ -181,6 +189,85 @@ function Pills({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------ mobile swipe */
+
+function MobileSwipeReel({ items, pills }: { items: ReelItem[]; pills: ReactNode }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const { t } = useT();
+  const R = t.home.reel;
+  const cats = useReelCategories();
+  const n = items.length;
+
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el || !el.clientWidth) return;
+    const i = Math.min(n - 1, Math.max(0, Math.round(el.scrollLeft / el.clientWidth)));
+    setActive((a) => (a === i ? a : i));
+  };
+
+  const goTo = (i: number) => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+
+  const item = items[active] ?? items[0]!;
+  const meta = cats.meta(cats.of(item.slot_key));
+
+  return (
+    <div className="space-y-4">
+      {pills ? <div>{pills}</div> : null}
+
+      <div
+        ref={scroller}
+        onScroll={onScroll}
+        className="scrollbar-none -mx-4 flex snap-x snap-mandatory overflow-x-auto px-4"
+      >
+        {items.map((it) => (
+          <div key={it.slot_key} className="w-full shrink-0 snap-center px-1">
+            <div className="relative mx-auto max-w-[22rem] overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep" style={{ aspectRatio: "4 / 5" }}>
+              <ReelMedia item={it} active={it.slot_key === item.slot_key} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-3 text-micro text-ash">
+        <span className="tabular-nums text-pearl">
+          {String(active + 1).padStart(2, "0")}
+          <span className="text-ash">{R.of({ n: String(n).padStart(2, "0") })}</span>
+        </span>
+        {n > 1 ? (
+          <span className="flex items-center gap-1.5">
+            {items.map((it, i) => (
+              <button
+                key={it.slot_key}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
+                aria-current={i === active ? "true" : undefined}
+                className="relative grid h-11 w-6 place-items-center"
+              >
+                <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
+              </button>
+            ))}
+          </span>
+        ) : null}
+      </div>
+
+      <div className="min-h-[8.5rem]" aria-live="polite">
+        {meta ? <p className="text-small text-rose">{meta.label}</p> : null}
+        {item.title ? <h3 className="mt-1 line-clamp-2 text-[1.75rem] leading-tight">{item.title}</h3> : null}
+        {item.caption ? <p className="mt-2 line-clamp-2 max-w-[40ch] text-small text-ash">{item.caption}</p> : null}
+        <ButtonLink href="/services" className="mt-4">
+          {meta?.book ?? R.bookNow}
+        </ButtonLink>
+      </div>
     </div>
   );
 }
@@ -257,7 +344,7 @@ function PetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode }) {
           </div>
 
           <div className="relative mt-3 min-h-[8.5rem] md:mt-5 md:min-h-[13rem]" aria-live="polite">
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={item.slot_key}
                 initial={{ opacity: 0, y: 22, clipPath: "inset(0 0 100% 0)" }}

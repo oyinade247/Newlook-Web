@@ -15,8 +15,8 @@ export async function Hero({ headline, subheadline }: { headline: string; subhea
   const { t } = await getT();
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 pt-8 pb-16 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pt-20 md:pb-24 lg:px-12">
-        <div className="order-2 md:order-1">
+      <div className="relative mx-auto grid min-h-[calc(100svh-8.75rem)] w-full max-w-[1440px] items-center gap-10 px-4 pt-6 pb-8 sm:px-6 md:min-h-0 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pt-20 md:pb-24 lg:px-12">
+        <div className="relative z-10 order-2 rounded-2xl bg-gradient-to-b from-obsidian/35 via-obsidian/65 to-obsidian/80 py-2 md:order-1 md:rounded-none md:bg-none md:py-0">
           <h1
             style={settle(1.0)}
             className={
@@ -42,7 +42,7 @@ export async function Hero({ headline, subheadline }: { headline: string; subhea
           </div>
         </div>
 
-        <div className="relative order-1 mx-auto grid aspect-square w-full max-w-[min(82vw,24rem)] place-items-center md:order-2 md:mx-0 md:aspect-[4/5] md:max-w-md md:justify-self-end">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 mx-auto grid aspect-square w-[110vw] max-w-none -translate-y-1/2 place-items-center opacity-20 md:pointer-events-auto md:static md:order-2 md:mx-0 md:aspect-[4/5] md:w-full md:max-w-md md:translate-y-0 md:justify-self-end md:opacity-100">
           <div aria-hidden className="glow-magenta animate-breathe absolute -inset-[22%] rounded-full" />
           {/* The lotus on its own, large, blooming over the magenta glow. */}
           <div className="relative grid w-full place-items-center">
