@@ -225,7 +225,7 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
     if (!playing || !inView || reduce || n < 2) return;
     const id = window.setInterval(() => {
       setActive((a) => (a + 1) % n);
-    }, 5000);
+    }, 3500);
     return () => window.clearInterval(id);
   }, [playing, inView, reduce, n]);
 
@@ -283,13 +283,13 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
                   transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${scale})`,
                   opacity,
                 }}
-                className="absolute inset-0 overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep shadow-[0_28px_60px_-24px_rgb(0_0_0/0.85)] transition-[transform,opacity] duration-500 ease-out will-change-[transform,opacity]"
+                className="absolute inset-0 overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep shadow-[0_28px_60px_-24px_rgb(0_0_0/0.85)] transition-[transform,opacity] duration-300 ease-out will-change-[transform,opacity]"
               >
                 <ReelMedia item={it} sizes="88vw" active={isCurrent} className="size-full" />
                 <div
                   aria-hidden
                   className={clsx(
-                    "pointer-events-none absolute inset-0 bg-obsidian transition-opacity duration-500",
+                    "pointer-events-none absolute inset-0 bg-obsidian transition-opacity duration-300",
                     isCurrent ? "opacity-0" : "opacity-55",
                   )}
                 />
@@ -306,30 +306,20 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
             <span className="text-ash">{R.of({ n: String(n).padStart(2, "0") })}</span>
           </span>
           {n > 1 ? (
-            <>
-              <span className="flex items-center gap-1.5">
-                {items.map((it, i) => (
-                  <button
-                    key={it.slot_key}
-                    type="button"
-                    onClick={() => goTo(i)}
-                    aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
-                    aria-current={i === active ? "true" : undefined}
-                    className="relative grid h-11 w-6 place-items-center"
-                  >
-                    <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
-                  </button>
-                ))}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPlaying((p) => !p)}
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-glass text-ash hover:text-pearl"
-              >
-                {playing ? "❚❚" : "▶"}
-              </button>
-            </>
+            <span className="flex items-center gap-1.5">
+              {items.map((it, i) => (
+                <button
+                  key={it.slot_key}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={R.show({ title: it.title ?? R.piece({ n: i + 1 }) })}
+                  aria-current={i === active ? "true" : undefined}
+                  className="relative grid h-11 w-6 place-items-center"
+                >
+                  <span className={clsx("block h-1 w-full rounded-full transition-colors", i === active ? "bg-magenta" : "bg-glass-strong")} />
+                </button>
+              ))}
+            </span>
           ) : null}
         </div>
 
