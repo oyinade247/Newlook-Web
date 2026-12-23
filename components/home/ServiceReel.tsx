@@ -258,7 +258,7 @@ function MobilePetalDeck({ items, pills }: { items: ReelItem[]; pills: ReactNode
                 }}
                 className="absolute inset-0 overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep shadow-[0_28px_60px_-24px_rgb(0_0_0/0.85)] transition-[transform,opacity] duration-500 ease-out will-change-[transform,opacity]"
               >
-                <ReelMedia item={it} sizes="88vw" active={isCurrent} />
+                <ReelMedia item={it} sizes="88vw" active={isCurrent} className="size-full" />
                 <div
                   aria-hidden
                   className={clsx(
