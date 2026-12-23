@@ -42,11 +42,11 @@ export async function Hero({ headline, subheadline }: { headline: string; subhea
           </div>
         </div>
 
-        <div className="relative order-1 mx-auto grid aspect-square w-full max-w-[18rem] place-items-center md:order-2 md:mx-0 md:aspect-[4/5] md:max-w-md md:justify-self-end">
+        <div className="relative order-1 mx-auto grid aspect-square w-full max-w-[min(82vw,24rem)] place-items-center md:order-2 md:mx-0 md:aspect-[4/5] md:max-w-md md:justify-self-end">
           <div aria-hidden className="glow-magenta animate-breathe absolute -inset-[22%] rounded-full" />
           {/* The lotus on its own, large, blooming over the magenta glow. */}
-          <div className="relative grid place-items-center">
-            <LotusMark size={420} bloom title={t.home.hero.lotus} className="h-auto w-[min(82vw,26rem)] md:w-[28rem]" />
+          <div className="relative grid w-full place-items-center">
+            <LotusMark size={420} bloom title={t.home.hero.lotus} className="h-auto w-full" />
           </div>
         </div>
       </div>

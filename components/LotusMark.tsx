@@ -41,7 +41,7 @@ export function LotusMark({ size = 48, bloom = false, className, title = "New Lo
   };
 
   return (
-    <svg viewBox="0 0 200 170" width={size} height={(size * 170) / 200} className={className} role="img" aria-label={title}>
+    <svg viewBox="10 20 180 130" width={size} height={(size * 130) / 180} className={className} role="img" aria-label={title}>
       <defs>
         <linearGradient id={`${gid}-edge`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#E0007A" />

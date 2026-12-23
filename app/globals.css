@@ -268,13 +268,21 @@
   }
   @keyframes ribbon-slide {
     from {
-      transform: translateX(4%);
+      transform: translateX(0);
     }
     to {
-      transform: translateX(-38%);
+      transform: translateX(-50%);
     }
   }
+  .ribbon-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .ribbon-track {
+      animation: ribbon-slide 28s linear infinite;
+    }
     @supports (animation-timeline: scroll()) {
       .parallax-slow {
         animation: drift-down linear both;
@@ -285,10 +293,6 @@
         animation: drift-up linear both;
         animation-timeline: scroll(root);
         animation-range: 0 100vh;
-      }
-      .ribbon-track {
-        animation: ribbon-slide linear both;
-        animation-timeline: view();
       }
     }
   }
