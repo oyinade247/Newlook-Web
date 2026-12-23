@@ -15,7 +15,7 @@ export async function Hero({ headline, subheadline }: { headline: string; subhea
   const { t } = await getT();
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 pt-8 pb-16 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pt-20 md:pb-24 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 pt-8 pb-16 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pt-20 md:pb-24 lg:px-12">
         <div className="order-2 md:order-1">
           <h1
             style={settle(1.0)}
@@ -42,7 +42,7 @@ export async function Hero({ headline, subheadline }: { headline: string; subhea
           </div>
         </div>
 
-        <div className="relative order-1 mx-auto grid aspect-square w-full max-w-[18rem] place-items-center md:order-2 md:aspect-[4/5] md:max-w-md">
+        <div className="relative order-1 mx-auto grid aspect-square w-full max-w-[18rem] place-items-center md:order-2 md:mx-0 md:aspect-[4/5] md:max-w-md md:justify-self-end">
           <div aria-hidden className="glow-magenta animate-breathe absolute -inset-[22%] rounded-full" />
           {/* The lotus on its own, large, blooming over the magenta glow. */}
           <div className="relative grid place-items-center">
