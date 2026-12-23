@@ -231,7 +231,7 @@ function MobileSwipeReel({ items, pills }: { items: ReelItem[]; pills: ReactNode
         {items.map((it) => (
           <div key={it.slot_key} className="w-full shrink-0 snap-center px-1">
             <div className="relative mx-auto max-w-[22rem] overflow-hidden rounded-t-[46%] rounded-b-[1.5rem] border border-glass-strong bg-plum-deep" style={{ aspectRatio: "4 / 5" }}>
-              <ReelMedia item={it} active={it.slot_key === item.slot_key} />
+              <ReelMedia item={it} sizes="(max-width: 767px) 88vw, 352px" active={it.slot_key === item.slot_key} />
             </div>
           </div>
         ))}
